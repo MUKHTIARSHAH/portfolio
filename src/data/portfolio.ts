@@ -84,13 +84,37 @@ export const education = {
   icon: GraduationCap,
 }
 
+export const experiences = [
+  {
+    role: 'Software Development Internship',
+    organisation: 'Markhor',
+    period: null,
+    detail:
+      'Six-month software development internship at Markhor, involving backend development, authentication and error-logging microservices, and a modular web application.',
+    contributions: [],
+    icon: Briefcase,
+  },
+  {
+    role: 'Full-Stack Developer (.NET & React)',
+    organisation: 'Ustaad360 · Project-Based Development',
+    period: 'November 2025 – Present',
+    detail:
+      'Developing a full-stack service marketplace application using ASP.NET Core, React, TypeScript, and PostgreSQL.',
+    contributions: [
+      'Developing backend APIs using C# and ASP.NET Core.',
+      'Implementing authentication, authorization, and role-based access control.',
+      'Designing database operations using Entity Framework Core and PostgreSQL.',
+      'Building responsive frontend interfaces using React, TypeScript, and Redux.',
+      'Integrating real-time communication using SignalR.',
+      'Implementing background processing with Hangfire.',
+      'Testing, debugging, and improving application functionality.',
+    ],
+    icon: Briefcase,
+  },
+]
+
 export const experience = {
   label: 'Experience',
-  role: 'Software Development Internship',
-  organisation: 'Markhor',
-  detail:
-    'Six-month software development internship at Markhor, involving backend development, authentication and error-logging microservices, and a modular web application.',
-  icon: Briefcase,
 }
 
 /* ------------------------------------------------------------------

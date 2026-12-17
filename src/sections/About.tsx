@@ -1,22 +1,26 @@
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { about, education, experience } from '../data/portfolio'
+import { about, education, experience, experiences } from '../data/portfolio'
 
 const blocks = [
   {
     label: education.label,
     heading: education.degree,
     subheading: education.institution,
+    period: null as string | null,
     detail: null as string | null,
+    contributions: [] as string[],
     Icon: education.icon,
   },
-  {
+  ...experiences.map(({ role, organisation, period, detail, contributions, icon }) => ({
     label: experience.label,
-    heading: experience.role,
-    subheading: experience.organisation,
-    detail: experience.detail,
-    Icon: experience.icon,
-  },
+    heading: role,
+    subheading: organisation,
+    period,
+    detail,
+    contributions,
+    Icon: icon,
+  })),
 ]
 
 export function About() {
@@ -37,8 +41,8 @@ export function About() {
           </Reveal>
 
           <Reveal delay={100} className="min-w-0 space-y-4 lg:col-span-5">
-            {blocks.map(({ label, heading, subheading, detail, Icon }) => (
-              <article key={label} className="panel hover:border-copper/40 p-6 transition-colors duration-300">
+            {blocks.map(({ label, heading, subheading, period, detail, contributions, Icon }) => (
+              <article key={heading} className="panel hover:border-copper/40 p-6 transition-colors duration-300">
                 <div className="flex items-start gap-4">
                   <span className="border-line-soft bg-charcoal text-copper grid h-11 w-11 shrink-0 place-items-center rounded-lg border">
                     <Icon className="h-5 w-5" aria-hidden="true" />
@@ -47,7 +51,15 @@ export function About() {
                     <p className="eyebrow text-dim">{label}</p>
                     <h3 className="text-cream font-display mt-2 text-base leading-snug font-semibold">{heading}</h3>
                     <p className="text-copper mt-1 text-sm">{subheading}</p>
+                    {period ? <p className="text-dim mt-1 text-xs">{period}</p> : null}
                     {detail ? <p className="text-muted mt-3 text-sm leading-relaxed">{detail}</p> : null}
+                    {contributions.length > 0 ? (
+                      <ul className="text-muted mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+                        {contributions.map((contribution) => (
+                          <li key={contribution}>{contribution}</li>
+                        ))}
+                      </ul>
+                    ) : null}
                   </div>
                 </div>
               </article>
